@@ -52,3 +52,7 @@ The extension requests `storage`, `tabs`, `activeTab`, `scripting`, `alarms` and
 Run `node --check` on each JavaScript file. Reload the unpacked extension after changes and exercise the PIN, tab-switch relock, manual lock and disabled state on a test page. Browser-specific manager behavior and race-free rendering need real-browser testing.
 
 Built by [ziadkarem00](https://github.com/ziadkarem00).
+
+## Licensing
+
+First-party extension source code is available under the [MIT License](LICENSE). Third-party components, icons, attribution imagery, branding, screenshots and other visual assets are not relicensed; their applicable rights and notices remain unchanged.
