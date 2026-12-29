@@ -1,103 +1,54 @@
-<div align="center">
+# BLOKZ — Tab & App Locker
 
-<img src="./screenshots/banner.png" alt="BLOKZ — Tab & App Locker Banner" width="100%" />
+<img src="./screenshots/banner.png" alt="BLOKZ — Tab & App Locker" width="100%" />
 
-# 🔒 BLOKZ — Tab & App Locker
+BLOKZ is a Manifest V3 Chromium extension that adds a PIN-gated privacy overlay to selected browser tabs. It is designed to reduce accidental on-screen exposure when you step away from your laptop.
 
-**Protect Google Photos, WhatsApp Web, Google Drive, Gmail, and any sensitive browser tab behind a zero-flash 4-digit PIN & anti-uninstall security shield.**
+> **Security boundary:** This is a convenience screen lock, not an authentication system or encrypted vault. It cannot guarantee that pages never flash, prevent browser-native extension removal or browser administration, or secure an account against someone with access to the browser profile or device. Use the operating system's screen lock and the site's own authentication for sensitive data.
 
-[![Manifest V3](https://img.shields.io/badge/Manifest-V3-6366F1?style=for-the-badge&logo=googlechrome&logoColor=white)](https://github.com/ziadkarem00/blokz)
-[![Brave & Chrome](https://img.shields.io/badge/Browser-Brave%20%7C%20Chrome%20%7C%20Edge-8B5CF6?style=for-the-badge&logo=brave&logoColor=white)](https://github.com/ziadkarem00/blokz)
-[![Author](https://img.shields.io/badge/Created%20By-ziadkarem00-0F172A?style=for-the-badge&logo=github)](https://github.com/ziadkarem00)
+## Features
 
-</div>
+- Choose protected domains and unlock their on-page blur/overlay with a four-digit PIN; the content script runs at `document_start`.
+- Lock again when switching tabs or after a configurable interval.
+- PIN-gated toolbar popup to configure domains; attempts to enter the browser's extension manager are redirected to an in-extension security-question screen where the browser permits.
+- Pause existing media and replace the visible title and favicon while the overlay is locked.
+- `Alt+L` requests a lock on the current tab; `Alt+Shift+L` requests a lock on all protected tabs. Browser shortcut conflicts may need adjustment.
 
----
+## Install from source
 
-## ✨ Why BLOKZ?
+No build step is needed.
 
-Leaving your laptop open for a minute shouldn't expose your private **Google Photos**, **WhatsApp Web** chats, or **Google Drive** files. **BLOKZ** is a lightweight, cloud-synced Chromium extension that locks sensitive tabs the instant they open—or the moment you switch tabs—and prevents anyone from sneaking into your extension settings to turn it off.
-
-### 🚀 Core Features
-
-- **⚡ Zero-Flash Instant Tab Shield (`document_start`)**: Blurs and masks protected pages before a single photo or message renders, pauses active media, and disguises the tab title and favicon as `🔒 Locked — BLOKZ`.
-- **🔐 PIN-Locked Extension Popup**: Clicking the BLOKZ toolbar icon requires your **4-digit PIN** before anyone can view, add, or remove locked domains.
-- **🐱 Anti-Uninstall Security Question (`"What is your cat's name?"`)**:
-  - Right after setting your 4-digit PIN, BLOKZ asks **"What is your cat's name?"** (up to 10 characters).
-  - Whenever someone tries to open `brave://extensions` or `chrome://extensions` to delete the extension—or tries to disable BLOKZ protection—BLOKZ intercepts the tab and requires both your **4-digit PIN** and your **cat's name**.
-- **🔄 Auto-Relock on Tab Switch & Idle Timer**: Automatically re-locks unlocked tabs the moment you switch to another tab or after 1, 5, or 15 minutes.
-- **⌨️ Panic Hotkeys**:
-  - `Alt + L` — Instantly lock the current tab.
-  - `Alt + Shift + L` — Instantly re-lock all protected tabs across the browser.
-
----
-
-## 📸 Screenshots
-
-### 1. Sleek 4-Digit PIN Tab Lock Screen
-> Automatically locks protected domains (`photos.google.com`, `web.whatsapp.com`, `drive.google.com`, `mail.google.com`, or any custom site) inside an isolated closed Shadow DOM.
-
-<div align="center">
-  <img src="./screenshots/lock-screen.png" alt="BLOKZ 4-Digit PIN Lock Screen" width="90%" />
-</div>
-
-### 2. PIN-Gated Popup & Protected Domain Settings
-> Nobody using your laptop can open the extension popup and remove WhatsApp or Google Photos from your locked list without entering your 4-digit PIN first.
-
-<div align="center">
-  <img src="./screenshots/popup-settings.png" alt="BLOKZ Popup PIN Gate & Protected Domains" width="90%" />
-</div>
-
-### 3. Anti-Uninstall Security Guard (`"What is your cat's name?"`)
-> Intercepts attempts to open `brave://extensions` or `chrome://extensions` and requires your 10-character security answer before unlocking extension management.
-
-<div align="center">
-  <img src="./screenshots/brave-guard.png" alt="BLOKZ Anti-Uninstall Security Guard" width="90%" />
-</div>
-
----
-
-## 🛠️ Installation (Brave / Chrome / Edge)
-
-1. Download or clone this repository (or extract `BLOKZ-Tab-Locker.zip`).
-2. Open your browser and go to `brave://extensions/` (or `chrome://extensions/`).
-3. Turn ON **Developer mode** in the top-right corner.
-4. Click **Load unpacked** in the top-left corner and select the `BLOKZ` folder.
-5. Click the **BLOKZ** icon in your toolbar:
-   - **Step 1**: Enter your **4-digit PIN**.
-   - **Step 2**: Answer **"What is your cat's name?"** (max 10 characters).
-6. **Pro Security Tip for Brave / Chrome**: Once configured, **unpin** BLOKZ from the top toolbar (click the puzzle-piece Extensions icon → unpin BLOKZ). That way, no one can right-click the toolbar icon to use the browser's native remove button, and any attempt to open `brave://extensions` will be blocked by the **"What is your cat's name?"** guard screen!
-
----
-
-## 📁 Repository Structure
-
-```text
-blokz/
-├── manifest.json          # Manifest V3 configuration
-├── background.js          # Service worker (SHA-256 PIN & Cat's Name guard)
-├── content.js             # Zero-flash closed Shadow DOM lock screen
-├── popup.html             # PIN-gated extension popup UI
-├── popup.css              # Dark glassmorphic popup styling
-├── popup.js               # Popup controller & security question workflows
-├── guard.html             # Anti-uninstall shield for brave://extensions
-├── guard.js               # Verification controller for extension manager access
-├── icons/                 # Extension & attribution icons
-│   ├── icon16.png
-│   ├── icon32.png
-│   ├── icon48.png
-│   ├── icon128.png
-│   └── ziad-emoji.png
-├── screenshots/           # README showcase screenshots
-│   ├── banner.png
-│   ├── lock-screen.png
-│   ├── popup-settings.png
-│   └── brave-guard.png
-└── README.md              # Project documentation
+```bash
+git clone https://github.com/ziadkarem00/BLOKZ-Tab-Locker.git
 ```
 
----
+1. Open `chrome://extensions` (Chrome), `brave://extensions` (Brave), or `edge://extensions` (Edge).
+2. Enable Developer mode, select **Load unpacked**, and choose the folder containing `manifest.json`.
+3. Open the toolbar popup; set a PIN and security answer. Do not reuse real account credentials.
+4. Test on a non-sensitive website before relying on it as a convenience overlay.
 
-## 👤 Author
+## Screens
 
-Built by **[ziadkarem00](https://github.com/ziadkarem00)**.
+Existing project illustrations:
+
+<img src="./screenshots/lock-screen.png" alt="PIN overlay concept" width="90%" />
+<img src="./screenshots/popup-settings.png" alt="PIN-gated popup concept" width="90%" />
+<img src="./screenshots/brave-guard.png" alt="Extension manager guard concept" width="90%" />
+
+## Permissions and architecture
+
+The extension requests `storage`, `tabs`, `activeTab`, `scripting`, `alarms` and broad `<all_urls>` host access because it handles arbitrary selected sites, tab lifecycle, overlays and relock timers. Its service worker hashes the PIN and answer using SHA-256 and saves configuration through Chrome sync storage with a local fallback. A four-digit PIN is not a strong cryptographic secret; neither the hash nor the overlay protects the underlying page data. Browser-restricted pages and native controls are outside the guarantees of content scripts.
+
+| File | Purpose |
+| --- | --- |
+| `manifest.json` | MV3 permissions, content scripts, commands |
+| `background.js` | Settings, verification, tab sessions and timer/guard logic |
+| `content.js` | Page overlay, media pause and visible page styling |
+| `popup.*` | Settings and PIN-gated interface |
+| `guard.html`, `guard.js` | Best-effort extension-manager redirect screen |
+
+### Development
+
+Run `node --check` on each JavaScript file. Reload the unpacked extension after changes and exercise the PIN, tab-switch relock, manual lock and disabled state on a test page. Browser-specific manager behavior and race-free rendering need real-browser testing.
+
+Built by [ziadkarem00](https://github.com/ziadkarem00).
