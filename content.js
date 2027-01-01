@@ -458,7 +458,7 @@
     const catNameInput = shadowRoot.getElementById("catNameInput");
 
     titleEl.textContent = "Security Question";
-    subEl.textContent = "Set your recovery & anti-uninstall answer (max 10 characters).";
+    subEl.textContent = "Set your in-extension confirmation answer (max 10 characters).";
     pinSection.classList.add("hidden");
     catSetupForm.classList.remove("hidden");
     setTimeout(() => catNameInput && catNameInput.focus(), 50);
