@@ -2,10 +2,10 @@
   "manifest_version": 3,
   "name": "BLOKZ — Tab & App Locker",
   "short_name": "BLOKZ",
-  "version": "1.3.0",
+  "version": "1.4.1",
   "author": "ziadkarem00",
   "homepage_url": "https://github.com/ziadkarem00",
-  "description": "Protect Google Photos, WhatsApp, Drive, and any sensitive tab with a 4-digit PIN and anti-uninstall security question.",
+  "description": "Cover selected pages with a PIN overlay for casual privacy. Browser controls can disable or remove the extension.",
   "permissions": [
     "storage",
     "tabs",

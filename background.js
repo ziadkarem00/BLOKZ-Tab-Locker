@@ -1,5 +1,5 @@
 /**
- * BLOKZ — Tab & App Locker (v1.4.0)
+ * BLOKZ — Tab & App Locker
  * Background Service Worker (Manifest V3)
  * Handles synced configuration, SHA-256 4-digit PIN verification,
  * "What is your cat's name?" (max 10 chars) anti-uninstall security question,

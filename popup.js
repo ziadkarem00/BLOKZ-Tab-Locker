@@ -1,5 +1,5 @@
 /**
- * BLOKZ — Tab & App Locker (v1.4.0)
+ * BLOKZ — Tab & App Locker
  * Popup UI Controller
  * Enforces 4-Digit PIN entry before accessing domain rules or settings,
  * and asks "What is your cat's name?" (max 10 chars) right after initial PIN setup
@@ -82,7 +82,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   function showCatQuestionInGate() {
     inCatSetupMode = true;
     gateTitle.textContent = "Security Question";
-    gateSubtitle.textContent = "Set your security answer to protect BLOKZ from unauthorized removal.";
+    gateSubtitle.textContent = "Choose an answer for confirmation inside BLOKZ.";
     gatePinStep.classList.add("hidden");
     gateCatStep.classList.remove("hidden");
     setTimeout(() => gateCatInput.focus(), 50);
